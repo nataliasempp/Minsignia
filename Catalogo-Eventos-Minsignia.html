@@ -6,6 +6,13 @@
 <title>Minsignia · Catálogo eventos creativos</title>
 <meta name="claude:search" content="Catálogo de talleres creativos de Minsignia para eventos: cumpleaños, empresas, despedidas, comuniones, bautizos y baby showers. Se recorre por pantallas con botones de siguiente y anterior, y cada tipo de evento abre una ventana con sus talleres. Diseño granate y fucsia con fotos de cada taller.">
 <meta name="theme-color" content="#2e1017">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Minsignia">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
@@ -23,7 +30,7 @@
   h1,h2,h3,h4,.d{font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.01em; line-height:1.08; margin:0}
 
   /* Barra superior */
-  .top{flex:none; background:var(--deep); border-bottom:1px solid var(--line)}
+  .top{flex:none; background:var(--deep); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
   .top-in{max-width:1180px; margin:0 auto; padding:10px 16px; display:flex; gap:20px; align-items:center}
   .top .brand{all:unset; cursor:pointer; width:46px; flex:none}
   .top .brand img{width:46px}
@@ -124,6 +131,52 @@
   .pop-x:focus-visible,.pop-close:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
   @media (prefers-reduced-motion:reduce){ .pop[open]{animation:none} }
 
+  .linkbtn{all:unset; cursor:pointer; color:var(--pink); font-weight:700}
+  .linkbtn:focus-visible{outline:2px solid var(--pink)}
+  /* Asesor */
+  .quiz{background:var(--wine); border:1px solid var(--line); border-radius:16px; padding:24px 20px; max-width:760px}
+  @media (min-width:760px){ .quiz{padding:32px} }
+  .q-prog{display:flex; gap:6px; margin-bottom:20px}
+  .q-prog i{flex:1; height:5px; border-radius:99px; background:#5a2a3c}
+  .q-prog i.on{background:var(--pink)}
+  .q-step{font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pink-soft); margin-bottom:6px}
+  .quiz h3{font-size:clamp(24px,5.5vw,32px); margin-bottom:18px}
+  .opts{display:grid; gap:10px; grid-template-columns:1fr}
+  @media (min-width:600px){ .opts{grid-template-columns:1fr 1fr} }
+  .opt{border:1.5px solid var(--line); background:var(--deep); border-radius:14px; padding:14px 16px; text-align:left; cursor:pointer; font-weight:600; font-size:16px; min-height:56px; display:flex; flex-direction:column; justify-content:center}
+  .opt small{font-weight:400; color:#cdb9bf; font-size:13px; margin-top:2px}
+  .opt:hover{border-color:var(--pink)}
+  .opt:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
+  .q-back{margin-top:16px; background:none; border:0; color:#cdb9bf; font-weight:700; cursor:pointer; padding:8px 0}
+  .q-back[hidden]{display:none}
+  .recs{display:grid; gap:12px; margin-top:6px}
+  .rec{display:grid; grid-template-columns:110px 1fr; gap:14px; background:var(--deep); border:1px solid var(--line); border-radius:14px; overflow:hidden; align-items:center}
+  .rec img{height:100%; min-height:110px; object-fit:cover}
+  .rec .tx{padding:12px 14px 12px 0}
+  .rec .badge{display:inline-block; background:var(--pink); color:#fff; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:99px; margin-bottom:6px}
+  .rec h4{font-size:19px; line-height:1.1}
+  .rec .why{font-size:13.5px; color:#d6c4c9; margin-top:4px; line-height:1.4}
+  .rec a{display:inline-block; margin-top:8px; color:var(--pink); font-weight:700; font-size:14px; text-decoration:none}
+  @media (min-width:700px){ .rec{grid-template-columns:150px 1fr} .rec img{min-height:130px} }
+  .q-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .btn{border:0; border-radius:99px; padding:13px 20px; font-weight:700; font-size:15px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
+  .btn.pink{background:var(--pink); color:#fff}
+  .btn.line{background:transparent; border:1.5px solid var(--line); color:var(--cream)}
+  .btn:focus-visible{outline:3px solid var(--cream); outline-offset:2px}
+  .idea{margin-top:22px; padding-top:20px; border-top:1px solid var(--line)}
+  .idea h4{font-size:22px}
+  .idea p{margin:6px 0 14px; color:#cdb9bf; font-size:15px}
+  form.prop{display:grid; gap:12px}
+  @media (min-width:600px){ form.prop .two{display:grid; grid-template-columns:1fr 1fr; gap:12px} }
+  form.prop .two{display:grid; gap:12px}
+  form.prop label{display:grid; gap:5px; font-size:14px; font-weight:600}
+  form.prop input, form.prop select, form.prop textarea{font:inherit; font-size:16px; color:var(--cream); background:var(--deep); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; width:100%}
+  form.prop textarea{min-height:110px; resize:vertical}
+  form.prop input:focus, form.prop select:focus, form.prop textarea:focus{outline:none; border-color:var(--pink)}
+  form.prop .err{color:#ff9fc4; font-size:13px; min-height:1em}
+  form.prop .hint{font-size:13px; color:#b59ca4}
+  .cover .ask{margin-top:12px; margin-left:8px; background:transparent; color:var(--cream); border:1.5px solid var(--line); border-radius:99px; padding:13px 22px; font-weight:700; font-size:15px; cursor:pointer}
+
   /* Cómo funciona */
   .how{display:grid; gap:14px}
   @media (min-width:860px){ .how{grid-template-columns:repeat(3,1fr)} }
@@ -178,7 +231,7 @@
           <h1>Catálogo <span class="p">eventos creativos</span></h1>
           <div class="list">Cumpleaños / Empresas / Comuniones / Bautizos / Baby showers / Despedidas de soltera</div>
           <div class="sub">Talleres personalizados para celebraciones y eventos a tu medida</div>
-          <button class="go" data-go="como-funciona">Ver catálogo →</button>
+          <button class="go" data-go="como-funciona">Ver catálogo →</button><button class="ask" data-go="asesor">¿Te ayudamos a elegir?</button>
         </div>
       </div>
     </div>
@@ -234,7 +287,7 @@
       <div class="head">
         <div class="kicker">Eventos personalizados para</div>
         <h2>¿Qué <span class="p">celebras</span>?</h2>
-        <p>Pulsa tu tipo de evento para ver sus talleres.</p>
+        <p>Pulsa tu tipo de evento para ver sus talleres. ¿Dudas? <button class="linkbtn" data-go="asesor">Te ayudamos a elegir →</button></p>
       </div>
       <div class="choices">
         <button class="choice" data-pop="adultos" aria-haspopup="dialog">
@@ -266,6 +319,17 @@
         <button aria-pressed="false" data-f="baby">Baby shower</button>
       </div>
       <div class="cards quick" id="quick"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="asesor" data-name="Te ayudamos a elegir" tabindex="-1">
+    <div class="in">
+      <div class="head">
+        <div class="kicker">Asesor Minsignia</div>
+        <h2>Te ayudamos <span class="p">a elegir</span></h2>
+        <p>Responde 4 preguntas rápidas y te recomendamos los talleres que mejor encajan con tu celebración.</p>
+      </div>
+      <div class="quiz" id="quiz" aria-live="polite"></div>
     </div>
   </section>
 
@@ -401,11 +465,181 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
   document.querySelectorAll("#quick .c").forEach(q => q.hidden = b.dataset.f !== "all" && q.dataset.cat !== b.dataset.f);
 }));
 
+
+/* ================= Asesor ================= */
+/* Número de WhatsApp de Minsignia: solo cifras con prefijo, p. ej. "34600123456" */
+const WHATSAPP = "";
+const waLink = t => "https://wa.me/" + WHATSAPP.replace(/\D/g, "") + "?text=" + encodeURIComponent(t);
+
+// Características de cada taller: act = tipo de actividad, tags = ambiente, edad = rango infantil, grande = va bien con +20
+const META = {
+  p004:{act:"pintar", tags:["relajado","recuerdo"], grande:false},
+  p005:{act:"stickers", tags:["divertido","util"], grande:true, ev:["empresa","despedida"]},
+  p006:{act:"pintar", tags:["util","recuerdo"], grande:true, ev:["empresa","despedida"]},
+  p007:{act:"artesanal", tags:["relajado","util"], grande:false},
+  p008:{act:"stickers", tags:["original","divertido"], grande:true, ev:["despedida","adulto"]},
+  p009:{act:"artesanal", tags:["original","recuerdo"], grande:false, ev:["despedida"]},
+  p010:{act:"pintar", tags:["original","recuerdo"], grande:false, ev:["adulto","empresa"]},
+  p011:{act:"stickers", tags:["relajado","util"], grande:true, ev:["empresa"]},
+  p013:{act:"pintar", tags:["divertido"], edad:[6,12], grande:true},
+  p014:{act:"stickers", tags:["divertido","util"], edad:[3,12], grande:true},
+  p015:{act:"stickers", tags:["divertido","original"], edad:[3,9], grande:true},
+  p016:{act:"pintar", tags:["divertido","original"], edad:[6,12], grande:false},
+  p017:{act:"stickers", tags:["relajado","original"], edad:[3,9], grande:false},
+  p019:{act:"artesanal", tags:["util","recuerdo"], edad:[6,12], grande:true},
+  p018:{act:"pintar", tags:["relajado","recuerdo"], edad:[3,9], grande:true},
+  p020:{act:"pintar", tags:["relajado","recuerdo"], edad:[3,9], grande:false},
+  p021:{act:"artesanal", tags:["recuerdo","divertido"], edad:[3,9], grande:false},
+  p023:{act:"pintar", tags:["util","recuerdo"], grande:true},
+  p024:{act:"pintar", tags:["util"], grande:true},
+  p025:{act:"artesanal", tags:["util","original"], grande:false},
+  p026:{act:"pintar", tags:["recuerdo","original"], grande:false},
+  p027:{act:"stickers", tags:["recuerdo","divertido"], grande:true}
+};
+
+const EVENTOS = [
+  ["adulto","Cumpleaños","Para adultos","adultos"],
+  ["infantil","Cumpleaños infantil","Para niños y niñas","kids"],
+  ["empresa","Evento de empresa","Team building, clientes…","adultos"],
+  ["despedida","Despedida de soltera","","adultos"],
+  ["comunion","Comunión o bautizo","","kids"],
+  ["baby","Baby shower","","baby"]
+];
+const Q = {
+  personas:{t:"¿Cuántas personas seréis?", o:[["pocas","5 – 10"],["medio","10 – 20"],["muchas","Más de 20"]]},
+  edad:{t:"¿Qué edad tienen los peques?", o:[["3","3 – 5 años"],["6","6 – 9 años"],["10","10 – 12 años"]]},
+  ambiente:{t:"¿Qué ambiente buscáis?", o:[["relajado","Tranquilo y creativo","Charlar mientras creáis"],["divertido","Divertido y animado","Risas y mucho movimiento"],["util","Algo útil para llevarse","Un recuerdo que se use"],["original","Original y diferente","Que nadie lo haya hecho"]]},
+  act:{t:"¿Qué os apetece más hacer?", o:[["pintar","Pintar y decorar"],["stickers","Personalizar con stickers y parches"],["artesanal","Manualidad artesanal","Cuerdas, cuentas, costura…"],["todo","¡Sorpréndeme!"]]}
+};
+const ACT_TXT = {pintar:"pintar y decorar", stickers:"personalizar con stickers y parches", artesanal:"una manualidad artesanal"};
+const TAG_TXT = {relajado:"un ambiente tranquilo y creativo", divertido:"un plan divertido y animado", util:"la idea de llevarse algo útil", original:"algo original", recuerdo:"un recuerdo bonito"};
+
+const quiz = document.getElementById("quiz");
+let A = {};
+const steps = () => ["evento","personas", (A.evento === "infantil" || A.evento === "comunion") ? "edad" : "ambiente", "act"];
+let si = 0;
+
+function prog(n, tot){ return `<div class="q-prog">${Array.from({length:tot},(_, i)=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`; }
+
+function renderQ(){
+  const st = steps(), k = st[si];
+  let title, opts;
+  if (k === "evento") { title = "¿Qué celebras?"; opts = EVENTOS.map(([v,t,s]) => [v,t,s]); }
+  else { title = Q[k].t; opts = Q[k].o; }
+  quiz.innerHTML = prog(si, st.length) +
+    `<div class="q-step">Pregunta ${si+1} de ${st.length}</div><h3>${title}</h3>
+     <div class="opts">${opts.map(([v,t,s]) => `<button class="opt" data-k="${k}" data-v="${v}">${t}${s?`<small>${s}</small>`:""}</button>`).join("")}</div>
+     <button class="q-back" ${si?"":"hidden"}>← Atrás</button>
+     ${si ? "" : `<div class="q-actions"><button class="linkbtn" id="q-idea">¿Ya tienes una idea? Propón tu tema →</button></div>`}`;
+}
+
+function score(){
+  const cat = EVENTOS.find(e => e[0] === A.evento)[3];
+  const lista = TALLERES[cat];
+  return lista.map(([id, n, s], i) => {
+    const m = META[id]; let p = 0; const why = [];
+    if (A.act !== "todo" && m.act === A.act) { p += 3; why.push("es perfecto para " + ACT_TXT[m.act]); }
+    if (A.ambiente && m.tags.includes(A.ambiente)) { p += 2; why.push("encaja con " + TAG_TXT[A.ambiente]); }
+    if (A.edad && m.edad) {
+      const [lo, hi] = {"3":[3,5], "6":[6,9], "10":[10,12]}[A.edad], ok = lo <= m.edad[1] && hi >= m.edad[0];
+      if (ok) { p += 2; why.push(`va genial de ${m.edad[0]} a ${m.edad[1]} años`); } else p -= 2;
+    }
+    if (A.personas === "muchas") { if (m.grande) { p += 1.5; why.push("funciona muy bien con grupos grandes"); } else p -= 1; }
+    if (A.personas === "pocas" && !m.grande) { p += .5; why.push("ideal para grupos reducidos"); }
+    if (m.ev && m.ev.includes(A.evento)) { p += 1.5; why.push(A.evento === "empresa" ? "es de los favoritos para empresas" : A.evento === "despedida" ? "triunfa en despedidas" : "es de los más pedidos"); }
+    if (m.tags.includes("recuerdo") && !why.length) why.push("os lleváis un recuerdo hecho por vosotros");
+    return {id, n, s, num:i+1, p: p + (A.act === "todo" ? Math.random()*0.8 : 0), why};
+  }).sort((a, b) => b.p - a.p).slice(0, 3);
+}
+
+function resumen(){
+  const ev = EVENTOS.find(e => e[0] === A.evento)[1];
+  const pers = Q.personas.o.find(o => o[0] === A.personas)[1];
+  const extra = A.edad ? "Edad: " + Q.edad.o.find(o => o[0] === A.edad)[1] : "Ambiente: " + Q.ambiente.o.find(o => o[0] === A.ambiente)[1];
+  return {ev, pers, extra};
+}
+
+function renderRes(){
+  const r = score(), {ev, pers, extra} = resumen();
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  quiz.innerHTML = prog(3, 4) + `<div class="q-step">Tus recomendaciones</div>
+    <h3>Para tu ${ev.toLowerCase()} te recomendamos…</h3>
+    <div class="recs">${r.map((t, i) => `
+      <div class="rec"><img src="${thumb(t.id)}" alt="">
+        <div class="tx"><span class="badge">${i===0?"Nuestra favorita":"Opción "+(i+1)}</span>
+          <h4>${t.n}</h4><div class="why">${t.s}.${t.why.length ? " " + cap(t.why.slice(0,2).join(" y ")) + "." : ""}</div>
+          <a target="_blank" rel="noopener" href="${waLink(`Hola Minsignia, me interesa el taller "${t.n}".\n\nEvento: ${ev}\nPersonas: ${pers}\n${extra}\n\n¿Me podéis dar información y precio?`)}">Pedir información →</a>
+        </div></div>`).join("")}
+    </div>
+    <div class="q-actions"><button class="btn line" id="q-again">↺ Volver a empezar</button></div>
+    <div class="idea" id="idea">
+      <h4>¿Tienes otra idea? <span class="p">Propón tu tema</span></h4>
+      <p>Cuéntanos qué te imaginas y el equipo de Minsignia te responderá con una propuesta a medida.</p>
+      ${formHTML(ev, pers)}
+    </div>`;
+}
+
+function formHTML(ev, pers){
+  return `<form class="prop" id="prop" novalidate>
+    <div class="two">
+      <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" placeholder="Nombre"></label>
+      <label>Tipo de evento<select id="f-evento">${EVENTOS.map(e => `<option ${e[1]===ev?"selected":""}>${e[1]}</option>`).join("")}<option>Otro</option></select></label>
+    </div>
+    <div class="two">
+      <label>Fecha aproximada<input id="f-fecha" type="date"></label>
+      <label>Nº de personas<input id="f-personas" inputmode="numeric" placeholder="${pers || "Ej. 12"}"></label>
+    </div>
+    <label>Tu idea o temática<textarea id="f-idea" placeholder="Ej. Un taller de tote bags con temática de Harry Potter para el cumple de mi hija…"></textarea></label>
+    <div class="err" id="f-err"></div>
+    <button class="btn pink" type="submit">Enviar propuesta por WhatsApp →</button>
+    <div class="hint">Se abrirá WhatsApp con tu mensaje ya escrito; solo tienes que pulsar enviar.</div>
+  </form>`;
+}
+
+quiz.addEventListener("click", e => {
+  const o = e.target.closest(".opt");
+  if (o) {
+    A[o.dataset.k] = o.dataset.v;
+    if (o.dataset.k === "evento") { delete A.edad; delete A.ambiente; }
+    si++;
+    if (si >= steps().length) renderRes(); else renderQ();
+    quiz.closest(".screen").scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if (e.target.closest(".q-back")) { si = Math.max(0, si - 1); renderQ(); return; }
+  if (e.target.closest("#q-idea")) { openIdea(); return; }
+  if (e.target.closest("#q-again")) { A = {}; si = 0; renderQ(); quiz.closest(".screen").scrollTo({top:0}); }
+});
+
+quiz.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (!v("f-idea")) { document.getElementById("f-err").textContent = "Cuéntanos tu idea para poder ayudarte."; document.getElementById("f-idea").focus(); return; }
+  document.getElementById("f-err").textContent = "";
+  const fecha = v("f-fecha") ? new Date(v("f-fecha") + "T12:00").toLocaleDateString("es-ES", {day:"numeric", month:"long", year:"numeric"}) : "";
+  const msg = ["Hola Minsignia, os propongo una idea para un taller:", "",
+    v("f-nombre") ? "Nombre: " + v("f-nombre") : null,
+    "Evento: " + v("f-evento"),
+    fecha ? "Fecha aproximada: " + fecha : null,
+    v("f-personas") ? "Personas: " + v("f-personas") : null,
+    "", "Idea: " + v("f-idea")].filter(x => x !== null).join("\n");
+  window.open(waLink(msg.replace(/\n{3,}/g, "\n\n")), "_blank", "noopener");
+});
+
+/* Acceso directo a "Proponer tema" sin hacer la encuesta */
+function openIdea(){
+  A = {}; si = 0;
+  quiz.innerHTML = `<div class="idea" style="margin:0;padding:0;border:0"><h4>Propón <span class="p">tu tema</span></h4>
+    <p>Cuéntanos qué te imaginas y el equipo de Minsignia te responderá con una propuesta a medida.</p>${formHTML("", "")}
+    <div class="q-actions"><button class="btn line" id="q-again">← Hacer la encuesta</button></div></div>`;
+}
+renderQ();
+
 /* Navegación por pantallas */
 const screens = [...document.querySelectorAll(".screen")];
 const ids = screens.map(s => s.id);
 const menu = document.getElementById("menu"), dots = document.getElementById("dots");
-const MENU = ["inicio","como-funciona","eventos","talleres","espacio","contacto"];
+const MENU = ["inicio","como-funciona","eventos","talleres","asesor","espacio","contacto"];
 menu.innerHTML = MENU.map(id => `<button data-go="${id}">${document.getElementById(id).dataset.name}</button>`).join("");
 dots.innerHTML = ids.map(id => `<button data-go="${id}" aria-label="${document.getElementById(id).dataset.name}"></button>`).join("");
 const prev = document.getElementById("prev"), next = document.getElementById("next"), nextName = document.getElementById("next-name");
@@ -434,7 +668,7 @@ next.onclick = () => show(cur + 1);
 window.addEventListener("popstate", () => show(Math.max(0, ids.indexOf(location.hash.slice(1))), false));
 
 document.addEventListener("keydown", e => {
-  if (e.target.closest(".filters") || document.querySelector("dialog[open]")) return;
+  if (e.target.closest(".filters, input, textarea, select, .quiz") || document.querySelector("dialog[open]")) return;
   if (e.key === "ArrowRight") show(cur + 1);
   if (e.key === "ArrowLeft") show(cur - 1);
 });
