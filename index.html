@@ -133,6 +133,24 @@
 
   .linkbtn{all:unset; cursor:pointer; color:var(--pink); font-weight:700}
   .linkbtn:focus-visible{outline:2px solid var(--pink)}
+  /* Botón flotante de ayuda */
+  .help{position:fixed; right:16px; bottom:calc(80px + env(safe-area-inset-bottom)); z-index:20; display:flex; align-items:center; gap:10px; border:0; background:none; padding:0; cursor:pointer}
+  .help-ic{width:58px; height:58px; border-radius:50%; background:var(--pink); display:grid; place-items:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.55), 0 0 0 4px rgba(238,42,123,.18)}
+  .help-ic svg{width:28px; height:28px}
+  .help-ic path{fill:#fff}
+  .help-ic .sp{fill:var(--pink)}
+  .help-txt{background:var(--cream); color:var(--wine); font-weight:700; font-size:14px; padding:9px 14px; border-radius:99px; box-shadow:0 8px 20px -8px rgba(0,0,0,.5); white-space:nowrap; transition:opacity .3s, transform .3s}
+  .help.min .help-txt{opacity:0; transform:translateX(10px); pointer-events:none}
+  .help:hover .help-txt, .help:focus-visible .help-txt{opacity:1; transform:none}
+  .help:focus-visible .help-ic{outline:3px solid var(--cream); outline-offset:3px}
+  .help-ic{animation:pulse 2.4s ease-in-out 3}
+  @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.08)}}
+  .pop-asesor{width:min(820px,94vw)}
+  .pop-asesor .head{padding-right:56px}
+  .pop-asesor .quiz{max-width:none; padding:20px 16px}
+  @media (min-width:760px){ .pop-asesor .quiz{padding:28px} }
+  @media (prefers-reduced-motion:reduce){ .help-ic{animation:none} .help-txt{transition:none} }
+
   /* Asesor */
   .quiz{background:var(--wine); border:1px solid var(--line); border-radius:16px; padding:24px 20px; max-width:760px}
   @media (min-width:760px){ .quiz{padding:32px} }
@@ -231,7 +249,7 @@
           <h1>Catálogo <span class="p">eventos creativos</span></h1>
           <div class="list">Cumpleaños / Empresas / Comuniones / Bautizos / Baby showers / Despedidas de soltera</div>
           <div class="sub">Talleres personalizados para celebraciones y eventos a tu medida</div>
-          <button class="go" data-go="como-funciona">Ver catálogo →</button><button class="ask" data-go="asesor">¿Te ayudamos a elegir?</button>
+          <button class="go" data-go="como-funciona">Ver catálogo →</button><button class="ask" data-pop="asesor" aria-haspopup="dialog">¿Te ayudamos a elegir?</button>
         </div>
       </div>
     </div>
@@ -287,7 +305,7 @@
       <div class="head">
         <div class="kicker">Eventos personalizados para</div>
         <h2>¿Qué <span class="p">celebras</span>?</h2>
-        <p>Pulsa tu tipo de evento para ver sus talleres. ¿Dudas? <button class="linkbtn" data-go="asesor">Te ayudamos a elegir →</button></p>
+        <p>Pulsa tu tipo de evento para ver sus talleres. ¿Dudas? <button class="linkbtn" data-pop="asesor" aria-haspopup="dialog">Te ayudamos a elegir →</button></p>
       </div>
       <div class="choices">
         <button class="choice" data-pop="adultos" aria-haspopup="dialog">
@@ -319,17 +337,6 @@
         <button aria-pressed="false" data-f="baby">Baby shower</button>
       </div>
       <div class="cards quick" id="quick"></div>
-    </div>
-  </section>
-
-  <section class="screen" id="asesor" data-name="Te ayudamos a elegir" tabindex="-1">
-    <div class="in">
-      <div class="head">
-        <div class="kicker">Asesor Minsignia</div>
-        <h2>Te ayudamos <span class="p">a elegir</span></h2>
-        <p>Responde 4 preguntas rápidas y te recomendamos los talleres que mejor encajan con tu celebración.</p>
-      </div>
-      <div class="quiz" id="quiz" aria-live="polite"></div>
     </div>
   </section>
 
@@ -400,6 +407,23 @@
 </dialog>
 
 
+<dialog class="pop pop-asesor" id="pop-asesor" aria-labelledby="pop-asesor-t">
+  <div class="pop-in">
+    <button class="pop-x" data-close aria-label="Cerrar">×</button>
+    <div class="head">
+      <div class="kicker">Asesor Minsignia</div>
+      <h2 id="pop-asesor-t">Te ayudamos <span class="p">a elegir</span></h2>
+      <p>Responde 4 preguntas rápidas y te recomendamos los talleres que mejor encajan con tu celebración.</p>
+    </div>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<button class="help" data-pop="asesor" aria-label="¿Te ayudamos a elegir?">
+  <span class="help-txt">¿Te ayudamos a elegir?</span>
+  <span class="help-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path class="sp" d="M12 6.2l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></svg></span>
+</button>
+
 <footer class="bottom">
   <div class="bottom-in">
     <button class="nav-btn prev" id="prev">← Anterior</button>
@@ -468,7 +492,7 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
 
 /* ================= Asesor ================= */
 /* Número de WhatsApp de Minsignia: solo cifras con prefijo, p. ej. "34600123456" */
-const WHATSAPP = "";
+const WHATSAPP = "34662430901";
 const waLink = t => "https://wa.me/" + WHATSAPP.replace(/\D/g, "") + "?text=" + encodeURIComponent(t);
 
 // Características de cada taller: act = tipo de actividad, tags = ambiente, edad = rango infantil, grande = va bien con +20
@@ -603,12 +627,12 @@ quiz.addEventListener("click", e => {
     if (o.dataset.k === "evento") { delete A.edad; delete A.ambiente; }
     si++;
     if (si >= steps().length) renderRes(); else renderQ();
-    quiz.closest(".screen").scrollTo({top:0, behavior:"smooth"});
+    quiz.closest(".pop-in").scrollTo({top:0, behavior:"smooth"});
     return;
   }
   if (e.target.closest(".q-back")) { si = Math.max(0, si - 1); renderQ(); return; }
   if (e.target.closest("#q-idea")) { openIdea(); return; }
-  if (e.target.closest("#q-again")) { A = {}; si = 0; renderQ(); quiz.closest(".screen").scrollTo({top:0}); }
+  if (e.target.closest("#q-again")) { A = {}; si = 0; renderQ(); quiz.closest(".pop-in").scrollTo({top:0}); }
 });
 
 quiz.addEventListener("submit", e => {
@@ -635,11 +659,14 @@ function openIdea(){
 }
 renderQ();
 
+/* Botón de ayuda: la etiqueta se recoge a los 6 s */
+setTimeout(() => document.querySelector(".help").classList.add("min"), 6000);
+
 /* Navegación por pantallas */
 const screens = [...document.querySelectorAll(".screen")];
 const ids = screens.map(s => s.id);
 const menu = document.getElementById("menu"), dots = document.getElementById("dots");
-const MENU = ["inicio","como-funciona","eventos","talleres","asesor","espacio","contacto"];
+const MENU = ["inicio","como-funciona","eventos","talleres","espacio","contacto"];
 menu.innerHTML = MENU.map(id => `<button data-go="${id}">${document.getElementById(id).dataset.name}</button>`).join("");
 dots.innerHTML = ids.map(id => `<button data-go="${id}" aria-label="${document.getElementById(id).dataset.name}"></button>`).join("");
 const prev = document.getElementById("prev"), next = document.getElementById("next"), nextName = document.getElementById("next-name");
