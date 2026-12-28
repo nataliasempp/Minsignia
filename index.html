@@ -55,7 +55,7 @@
 
   /* Barra inferior */
   .bottom{flex:none; background:var(--deep); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom)}
-  .bottom-in{max-width:1180px; margin:0 auto; padding:10px 16px; display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center}
+  .bottom-in{max-width:1180px; margin:0 auto; padding:10px 16px; display:flex; justify-content:center; align-items:center}
   .nav-btn{border:0; border-radius:99px; padding:12px 18px; font-weight:700; font-size:15px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
   .nav-btn:focus-visible{outline:3px solid var(--cream); outline-offset:2px}
   .prev{background:transparent; border:1.5px solid var(--line); justify-self:start}
@@ -63,9 +63,11 @@
   .nav-btn[disabled]{visibility:hidden}
   .next small{font-weight:400; opacity:.9}
   .dots{display:flex; gap:6px}
-  .dots button{all:unset; cursor:pointer; width:8px; height:8px; border-radius:99px; background:#6a3443; transition:width .2s, background .2s}
-  .dots button.on{width:22px; background:var(--pink)}
-  @media (max-width:520px){ .next small{display:none} .dots{display:none} .bottom-in{grid-template-columns:1fr 1fr} }
+  .dots button{all:unset; cursor:pointer; padding:10px 5px}
+  .dots button::before{content:""; display:block; width:8px; height:8px; border-radius:99px; background:#6a3443; transition:width .2s, background .2s}
+  .dots button:focus-visible{outline:2px solid var(--pink); outline-offset:-2px; border-radius:8px}
+  .dots button.on::before{width:22px; background:var(--pink)}
+  .bottom-in{padding:6px 16px}
 
   /* Portada */
   .cover{display:grid; gap:32px; padding:24px 8px}
@@ -181,13 +183,24 @@
   .btn.wa.full{width:100%; justify-content:center}
 
   /* Aviso */
-  .toast{position:fixed; left:50%; bottom:calc(150px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:30; background:var(--cream); color:var(--wine); font-weight:700; font-size:14px; padding:10px 16px; border-radius:99px; box-shadow:0 10px 24px -8px rgba(0,0,0,.5); transition:opacity .25s, transform .25s; white-space:nowrap}
+  .toast{position:fixed; left:50%; bottom:calc(130px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:30; background:var(--cream); color:var(--wine); font-weight:700; font-size:14px; padding:10px 16px; border-radius:99px; box-shadow:0 10px 24px -8px rgba(0,0,0,.5); transition:opacity .25s, transform .25s; white-space:nowrap}
   .toast.on{opacity:1; transform:translate(-50%,0); pointer-events:auto}
   .toast button{all:unset; cursor:pointer; color:var(--pink); margin-left:10px; text-decoration:underline}
   @media (prefers-reduced-motion:reduce){ .toast,.add{transition:none} .cart-btn.bump{animation:none} }
 
+  /* Ventanas emergentes: sin movimiento lateral en el móvil */
+  html,body{overflow-x:hidden}
+  html:has(dialog[open]), body:has(dialog[open]){overflow:hidden; touch-action:none}
+  .pop, .pop-in, .chat-b{overflow-x:hidden; overscroll-behavior:contain; touch-action:pan-y; max-width:100%}
+  .pop{max-width:94vw}
+  .pop-asesor{max-width:100%}
+  .pop-in *{max-width:100%}
+  form.prop input[type=date]{-webkit-appearance:none; appearance:none; min-width:0; display:block; min-height:50px; text-align:left}
+  form.prop input[type=date]::-webkit-date-and-time-value{text-align:left}
+  form.prop label{min-width:0}
+
   /* Botón flotante de ayuda */
-  .help{position:fixed; right:16px; bottom:calc(80px + env(safe-area-inset-bottom)); z-index:20; display:flex; align-items:center; gap:10px; border:0; background:none; padding:0; cursor:pointer}
+  .help{position:fixed; right:16px; bottom:calc(58px + env(safe-area-inset-bottom)); z-index:20; display:flex; align-items:center; gap:10px; border:0; background:none; padding:0; cursor:pointer}
   .help-ic{width:58px; height:58px; border-radius:50%; background:var(--pink); display:grid; place-items:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.55), 0 0 0 4px rgba(238,42,123,.18)}
   .help-ic svg{width:28px; height:28px}
   .help-ic path{fill:#fff}
@@ -199,7 +212,7 @@
   .help-ic{animation:pulse 2.4s ease-in-out 3}
   @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.08)}}
   /* Ventana del asesor, estilo chat */
-  .pop-asesor{position:fixed; margin:0; inset:auto 0 0 0; width:100vw; max-width:100vw; max-height:74dvh; overflow:hidden}
+  .pop-asesor{position:fixed; margin:0; inset:auto 0 0 0; width:100%; max-width:100%; max-height:74dvh; overflow:hidden}
   .pop-asesor::backdrop{background:rgba(15,4,8,.55); backdrop-filter:none}
   .pop-asesor[open]{animation:sheet .3s ease}
   @keyframes sheet{from{transform:translateY(40px); opacity:0} to{transform:none; opacity:1}}
@@ -514,9 +527,7 @@
 
 <footer class="bottom">
   <div class="bottom-in">
-    <button class="nav-btn prev" id="prev">← Anterior</button>
-    <div class="dots" id="dots"></div>
-    <button class="nav-btn next" id="next">Siguiente <small id="next-name"></small> →</button>
+    <div class="dots" id="dots" role="group" aria-label="Pantallas"></div>
   </div>
 </footer>
 
@@ -852,7 +863,6 @@ const menu = document.getElementById("menu"), dots = document.getElementById("do
 const MENU = ["inicio","como-funciona","eventos","talleres","espacio","contacto"];
 menu.innerHTML = MENU.map(id => `<button data-go="${id}">${document.getElementById(id).dataset.name}</button>`).join("");
 dots.innerHTML = ids.map(id => `<button data-go="${id}" aria-label="${document.getElementById(id).dataset.name}"></button>`).join("");
-const prev = document.getElementById("prev"), next = document.getElementById("next"), nextName = document.getElementById("next-name");
 let cur = -1;
 
 function show(i, push = true){
@@ -866,15 +876,10 @@ function show(i, push = true){
   menu.querySelectorAll("button").forEach(b => { const on = b.dataset.go === group; b.classList.toggle("on", on);
     if (on) menu.scrollTo({left: b.offsetLeft - menu.clientWidth/2 + b.offsetWidth/2, behavior:"smooth"}); });
   dots.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
-  prev.disabled = i === 0;
-  next.disabled = i === screens.length - 1;
-  nextName.textContent = i < screens.length - 1 ? "· " + screens[i+1].dataset.name : "";
   if (push) history.pushState(null, "", "#" + id);
   screens[i].focus({preventScroll:true});
 }
 const go = id => show(ids.indexOf(id));
-prev.onclick = () => show(cur - 1);
-next.onclick = () => show(cur + 1);
 window.addEventListener("popstate", () => show(Math.max(0, ids.indexOf(location.hash.slice(1))), false));
 
 document.addEventListener("keydown", e => {
