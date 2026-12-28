@@ -145,10 +145,30 @@
   .help:focus-visible .help-ic{outline:3px solid var(--cream); outline-offset:3px}
   .help-ic{animation:pulse 2.4s ease-in-out 3}
   @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.08)}}
-  .pop-asesor{width:min(820px,94vw)}
-  .pop-asesor .head{padding-right:56px}
-  .pop-asesor .quiz{max-width:none; padding:20px 16px}
-  @media (min-width:760px){ .pop-asesor .quiz{padding:28px} }
+  /* Ventana del asesor, estilo chat */
+  .pop-asesor{position:fixed; margin:0; inset:auto 0 0 0; width:100vw; max-width:100vw; max-height:74dvh; overflow:hidden}
+  .pop-asesor::backdrop{background:rgba(15,4,8,.55); backdrop-filter:none}
+  .pop-asesor[open]{animation:sheet .3s ease}
+  @keyframes sheet{from{transform:translateY(40px); opacity:0} to{transform:none; opacity:1}}
+  .pop-asesor .pop-in{padding:0; max-height:74dvh; display:flex; flex-direction:column; overflow:hidden; border-radius:20px 20px 0 0; border-bottom:0; box-shadow:0 -12px 40px -10px rgba(0,0,0,.6)}
+  .chat-h{flex:none; display:flex; align-items:center; gap:12px; background:var(--pink); color:#fff; padding:14px 14px 14px 16px}
+  .chat-av{width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.2); display:grid; place-items:center; flex:none}
+  .chat-av svg{width:22px; height:22px; fill:#fff}
+  .chat-t{font-family:var(--display); text-transform:uppercase; font-size:20px; line-height:1.1}
+  .chat-s{font-size:13px; opacity:.9}
+  .chat-x{margin-left:auto; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.2); color:#fff; font-size:24px; line-height:1; cursor:pointer; flex:none}
+  .chat-x:focus-visible{outline:3px solid #fff; outline-offset:2px}
+  .chat-b{overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:env(safe-area-inset-bottom)}
+  .pop-asesor .quiz{max-width:none; border:0; border-radius:0; padding:18px 16px 22px; background:transparent}
+  .pop-asesor .opts{grid-template-columns:1fr}
+  .pop-asesor form.prop .two{grid-template-columns:1fr}
+  .pop-asesor .quiz h3{font-size:24px}
+  @media (min-width:760px){
+    .pop-asesor{inset:auto 20px 150px auto; width:420px; max-height:min(640px, calc(100dvh - 170px))}
+    .pop-asesor .pop-in{max-height:min(640px, calc(100dvh - 170px)); border-radius:20px; border-bottom:1px solid var(--line)}
+    .pop-asesor::backdrop{background:rgba(15,4,8,.3)}
+  }
+  @media (prefers-reduced-motion:reduce){ .pop-asesor[open]{animation:none} }
   @media (prefers-reduced-motion:reduce){ .help-ic{animation:none} .help-txt{transition:none} }
 
   /* Asesor */
@@ -409,13 +429,12 @@
 
 <dialog class="pop pop-asesor" id="pop-asesor" aria-labelledby="pop-asesor-t">
   <div class="pop-in">
-    <button class="pop-x" data-close aria-label="Cerrar">×</button>
-    <div class="head">
-      <div class="kicker">Asesor Minsignia</div>
-      <h2 id="pop-asesor-t">Te ayudamos <span class="p">a elegir</span></h2>
-      <p>Responde 4 preguntas rápidas y te recomendamos los talleres que mejor encajan con tu celebración.</p>
+    <div class="chat-h">
+      <span class="chat-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/></svg></span>
+      <div><div class="chat-t" id="pop-asesor-t">Te ayudamos a elegir</div><div class="chat-s">Asesor Minsignia · 4 preguntas rápidas</div></div>
+      <button class="chat-x" data-close aria-label="Cerrar">×</button>
     </div>
-    <div class="quiz" id="quiz" aria-live="polite"></div>
+    <div class="chat-b"><div class="quiz" id="quiz" aria-live="polite"></div></div>
   </div>
 </dialog>
 
@@ -627,12 +646,12 @@ quiz.addEventListener("click", e => {
     if (o.dataset.k === "evento") { delete A.edad; delete A.ambiente; }
     si++;
     if (si >= steps().length) renderRes(); else renderQ();
-    quiz.closest(".pop-in").scrollTo({top:0, behavior:"smooth"});
+    quiz.closest(".chat-b").scrollTo({top:0, behavior:"smooth"});
     return;
   }
   if (e.target.closest(".q-back")) { si = Math.max(0, si - 1); renderQ(); return; }
   if (e.target.closest("#q-idea")) { openIdea(); return; }
-  if (e.target.closest("#q-again")) { A = {}; si = 0; renderQ(); quiz.closest(".pop-in").scrollTo({top:0}); }
+  if (e.target.closest("#q-again")) { A = {}; si = 0; renderQ(); quiz.closest(".chat-b").scrollTo({top:0}); }
 });
 
 quiz.addEventListener("submit", e => {
