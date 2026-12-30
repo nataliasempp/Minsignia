@@ -223,6 +223,13 @@
   .tl-back:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
   .tl-title{font-size:clamp(26px,6vw,40px)}
   .tl-empty{color:#cdb9bf}
+  @media (max-width:700px){
+    #talleres .filters{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-left:-16px; margin-right:-16px; padding:0 16px 2px}
+    #talleres .filters::-webkit-scrollbar{display:none}
+    #talleres .filters button{flex:none; white-space:nowrap}
+  }
+  .flabel{font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#cdb9bf; margin:0 0 8px}
+  .filters + .flabel{margin-top:-4px}
 
   /* Categorías dentro de cada evento */
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px}
@@ -254,6 +261,14 @@
   .det li{background:var(--wine); border:1px solid var(--line); border-radius:12px; padding:10px 12px 10px 38px; position:relative; line-height:1.4}
   .det li::before{content:"✦"; position:absolute; left:14px; top:10px; color:var(--pink)}
   .det .d-adapt{background:rgba(238,42,123,.1); border:1px solid rgba(238,42,123,.35); border-radius:12px; padding:12px 14px}
+  .estilos{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+  @media (min-width:760px){ .estilos{grid-template-columns:repeat(2,1fr)} }
+  .est{text-align:left; background:var(--wine); border:1px solid var(--line); border-radius:12px; padding:10px 12px; color:var(--cream); cursor:pointer; display:flex; flex-direction:column; gap:2px}
+  .est b{font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:15px; letter-spacing:.02em}
+  .est span{font-size:12px; color:#cdb9bf; line-height:1.3}
+  .est[aria-pressed="true"]{border-color:var(--pink); background:rgba(238,42,123,.18)}
+  .est[aria-pressed="true"] b::before{content:"✓ "; color:var(--pink)}
+  .est:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
   .det .d-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
   .det .d-add{border:1.5px solid var(--pink); background:transparent; color:var(--cream); border-radius:99px; padding:13px 20px; font-weight:700; font-size:15px; cursor:pointer}
   .det .d-add[aria-pressed="true"]{background:var(--pink); color:#fff}
@@ -474,30 +489,24 @@
     </div>
   </section>
 
-  <section class="screen" id="talleres" data-name="Talleres" tabindex="-1">
+  <section class="screen" id="talleres" data-name="Todos los talleres" tabindex="-1">
     <div class="in">
-      <div id="cats-view">
-        <div class="head">
-          <div class="kicker">Talleres</div>
-          <h2>¿Qué te apetece <span class="p">crear?</span></h2>
-          <p>Elige el tipo de taller que más te guste y te enseñamos todas las opciones.</p>
-        </div>
-        <div class="cats" id="cats"></div>
+      <div class="head">
+        <div class="kicker">Vista rápida</div>
+        <h2>Todos los <span class="p">talleres</span></h2>
+        <p>Filtra por quién lo va a disfrutar y por lo que os apetece hacer. Pulsa un taller para ver ideas.</p>
       </div>
-      <div id="list-view" hidden>
-      <div class="tl-bar">
-        <button class="tl-back" id="tl-back">← Categorías</button>
-        <h2 class="tl-title" id="tl-title"></h2>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrar talleres">
+      <div class="flabel">Para quién</div>
+      <div class="filters" role="group" aria-label="Para quién">
         <button aria-pressed="true" data-f="all">Todos</button>
         <button aria-pressed="false" data-f="adultos">Adultos y empresas</button>
         <button aria-pressed="false" data-f="kids">Kids</button>
         <button aria-pressed="false" data-f="baby">Baby shower</button>
       </div>
+      <div class="flabel">Qué hacer</div>
+      <div class="filters act-f" role="group" aria-label="Qué hacer" id="act-f"></div>
       <div class="cards quick" id="quick"></div>
       <p class="tl-empty" id="tl-empty" hidden>No hay talleres de este tipo para este público. Prueba con otro filtro.</p>
-      </div>
     </div>
   </section>
 
@@ -678,8 +687,8 @@ function filtrar(){
   });
   document.getElementById("tl-empty").hidden = vis > 0;
 }
-document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+document.querySelectorAll(".filters:not(.act-f) button").forEach(b => b.addEventListener("click", () => {
+  b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   pubSel = b.dataset.f; filtrar();
 }));
 
@@ -1029,31 +1038,42 @@ const DET = {
     a:"Elegid colores, ropa y complementos."}
 };
 
+/* Estilos para personalizar (Custom bar) */
+const ESTILOS = [
+  ["Lineal & minimal","Diseños sencillos, con mucho estilo"],
+  ["Temáticas","Música, deporte, viajes, cine…"],
+  ["Photo & quotes","Fotos y frases que cuentan historias"],
+  ["Cute & girly","Lacitos, flores, corazones y más"],
+  ["Classic & mature","Estilo atemporal, con un toque sofisticado"],
+  ["Números & cumpleaños","Celebra tus años con estilo"],
+  ["Prints grandes","Estampados de gran formato para un look impactante"]
+];
+const ESTILOS_DE = {p005: ESTILOS, p014: ESTILOS.filter(e => e[0] !== "Classic & mature")};
+
 /* Datos de cada taller: nombre, frase, público */
 const T = {};
 for (const [k, list] of Object.entries(TALLERES)) list.forEach(([id, n, s]) => T[id] = {n, s, k});
 
-function pintarCats(){
-  const cnt = a => Object.keys(T).filter(id => META[id].act === a).length;
-  document.getElementById("cats").innerHTML = CATS.map(([a, n, s, img]) => `
-    <button class="cat" data-cat-go="${a}"><img src="${IMG[img]}" alt=""><div><div class="ct">${n}</div><div class="cs">${s}</div><div class="cn">${cnt(a)} talleres →</div></div></button>`).join("") +
-    `<button class="cat all" data-cat-go="all"><span class="ic" aria-hidden="true">✦</span><div><div class="ct">Ver todos</div><div class="cs">Todos los talleres juntos</div><div class="cn">${Object.keys(T).length} talleres →</div></div></button>`;
+function pintarActF(){
+  const box = document.getElementById("act-f");
+  box.innerHTML = `<button aria-pressed="true" data-a="all">Todo</button>` + CATS.map(([a, n]) => `<button aria-pressed="false" data-a="${a}">${n}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    catSel = b.dataset.a; filtrar();
+  }));
 }
-function abrirCat(a){
-  catSel = a; pubSel = "all";
-  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all"));
-  document.getElementById("tl-title").innerHTML = a === "all" ? 'Todos los <span class="p">talleres</span>' : CAT_N[a];
-  document.getElementById("cats-view").hidden = true;
-  document.getElementById("list-view").hidden = false;
-  filtrar();
-  document.getElementById("talleres").scrollTop = 0;
-  document.getElementById("tl-back").focus({preventScroll:true});
+
+function waTaller(id, est){
+  const t = T[id];
+  return waLink(`Hola Minsignia, me interesa el taller "${t.n}" (${TAG[t.k]})${est ? `, con el estilo "${est}"` : ""}. ¿Me podéis dar más información?`);
 }
-function verCats(){
-  document.getElementById("list-view").hidden = true;
-  document.getElementById("cats-view").hidden = false;
-  document.getElementById("talleres").scrollTop = 0;
-}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-est]"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b && on));
+  const a = document.getElementById("det-wa");
+  a.href = waTaller(a.dataset.id, on ? b.dataset.est : "");
+});
 
 function verTaller(id){
   const t = T[id], d = DET[id], dlg = document.getElementById("pop-taller");
@@ -1068,11 +1088,13 @@ function verTaller(id){
       <p>${d.d}</p>
       <h3>Ideas para inspirarte</h3>
       <ul>${d.i.map(x => `<li>${x}</li>`).join("")}</ul>
+      ${ESTILOS_DE[id] ? `<h3>Elige un estilo</h3>
+      <div class="estilos" role="group" aria-label="Estilos">${ESTILOS_DE[id].map(([n, s]) => `<button class="est" aria-pressed="false" data-est="${n}"><b>${n}</b><span>${s}</span></button>`).join("")}</div>` : ""}
       <h3>Hazlo a tu gusto</h3>
       <p class="d-adapt">${d.a}</p>
       <div class="d-btns">
         <button class="d-add" data-add="${id}" aria-pressed="${on}">${on ? "✓ En tu carrito" : "+ Añadir al carrito"}</button>
-        <a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hola Minsignia, me interesa el taller "${t.n}" (${TAG[t.k]}). ¿Me podéis dar más información?`)}">${document.querySelector("#wa-contact svg").outerHTML}Preguntar por WhatsApp</a>
+        <a class="btn wa" id="det-wa" data-id="${id}" target="_blank" rel="noopener" href="${waTaller(id, "")}">${document.querySelector("#wa-contact svg").outerHTML}Preguntar por WhatsApp</a>
       </div>
     </div>`;
   if (!dlg.open) dlg.showModal();
@@ -1082,9 +1104,6 @@ function verTaller(id){
 document.addEventListener("click", e => {
   const v = e.target.closest("[data-ver]");
   if (v) { verTaller(v.dataset.ver); return; }
-  const c = e.target.closest("[data-cat-go]");
-  if (c) { abrirCat(c.dataset.catGo); return; }
-  if (e.target.closest("#tl-back")) verCats();
 });
 
 /* el botón del carrito en la ficha cambia de texto */
@@ -1094,7 +1113,7 @@ new MutationObserver(() => {
   const txt = on ? "✓ En tu carrito" : "+ Añadir al carrito";
   if (b.textContent !== txt) b.textContent = txt;
 }).observe(document.getElementById("det"), {subtree:true, attributes:true, attributeFilter:["aria-pressed"]});
-pintarCats();
+pintarActF();
 
 /* Chips de categoría en cada evento */
 document.querySelectorAll("[data-chips]").forEach(box => {
@@ -1158,10 +1177,11 @@ document.addEventListener("keydown", e => {
 /* Deslizar en móvil */
 let sx = 0, sy = 0;
 const main = document.getElementById("main");
-main.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+let swOff = false;
+main.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swOff = !!e.target.closest(".filters, .chips"); }, {passive:true});
 main.addEventListener("touchend", e => {
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-  if (document.querySelector("dialog[open]")) return;
+  if (swOff || document.querySelector("dialog[open]")) return;
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
 }, {passive:true});
 
