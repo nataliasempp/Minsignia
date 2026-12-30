@@ -238,6 +238,62 @@
   .chips button[aria-pressed="true"]{background:var(--pink); border-color:var(--pink); color:#fff}
   .chips button:focus-visible{outline:3px solid var(--cream); outline-offset:2px}
 
+  /* Elegidor en 3 pasos */
+  .steps{list-style:none; margin:0 0 18px; padding:0; display:flex; gap:6px; align-items:center; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#9c7e88}
+  .steps li{display:flex; align-items:center; gap:6px}
+  .steps li + li::before{content:""; width:18px; height:1px; background:var(--line); margin-right:2px}
+  .steps span{width:22px; height:22px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:11px}
+  .steps li.on{color:var(--cream)} .steps li.on span{background:var(--pink); border-color:var(--pink); color:#fff}
+  .steps li.done{color:var(--pink-soft)} .steps li.done span{border-color:var(--pink); color:var(--pink)}
+  @media (max-width:380px){ .steps li:not(.on) {font-size:0} .steps li:not(.on) span{font-size:11px} }
+
+  .who{display:grid; gap:12px; grid-template-columns:repeat(2,1fr)}
+  @media (min-width:900px){ .who{grid-template-columns:repeat(4,1fr)} }
+  .who-c{all:unset; box-sizing:border-box; position:relative; cursor:pointer; border-radius:18px; overflow:hidden; aspect-ratio:4/5; border:1px solid var(--line); background:var(--wine); transition:transform .2s, border-color .2s}
+  .who-c:hover{transform:translateY(-3px); border-color:var(--pink)}
+  .who-c:focus-visible{outline:3px solid var(--pink); outline-offset:3px}
+  .who-c .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s}
+  .who-c:hover .bg{transform:scale(1.05)}
+  .who-c .mosaic{display:grid; grid-template-columns:1fr 1fr}
+  .who-c .mosaic img{width:100%; height:100%; object-fit:cover}
+  .who-c .ov{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:14px; background:linear-gradient(180deg, rgba(46,16,23,0) 35%, rgba(46,16,23,.92) 85%)}
+  .who-c .ov b{font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(20px,5.4vw,28px); line-height:1.02}
+  .who-c .ov small{font-size:12.5px; color:#e4d6da; margin-top:4px; line-height:1.3}
+  .who-c .cnt{position:absolute; top:10px; left:10px; background:var(--pink); color:#fff; font-size:11px; font-weight:700; padding:5px 9px; border-radius:99px; letter-spacing:.03em}
+  .who-c.all .ov{background:linear-gradient(180deg, rgba(46,16,23,.35), rgba(46,16,23,.92) 80%)}
+
+  .s-back{border:1px solid var(--line); background:transparent; color:var(--cream); border-radius:99px; padding:8px 14px; font-weight:700; font-size:14px; cursor:pointer; margin-bottom:14px; align-self:flex-start}
+  .s-back:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
+  .step{display:flex; flex-direction:column}
+  .step[hidden]{display:none}
+  .what{display:grid; gap:12px}
+  @media (min-width:900px){ .what{grid-template-columns:repeat(2,1fr)} }
+  .what-c{all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-columns:118px 1fr; background:var(--wine); border:1px solid var(--line); border-radius:18px; overflow:hidden; transition:transform .2s, border-color .2s}
+  .what-c:hover{transform:translateY(-2px); border-color:var(--pink)}
+  .what-c:focus-visible{outline:3px solid var(--pink); outline-offset:3px}
+  .what-c .ph{width:118px; height:100%; min-height:150px; object-fit:cover}
+  .what-c .tx{padding:14px 14px 14px 16px; display:flex; flex-direction:column; gap:6px}
+  .what-c b{font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:22px; line-height:1.05}
+  .what-c small{font-size:13px; color:#cdb9bf; line-height:1.35}
+  .what-c .cnt{font-size:13px; font-weight:700; color:var(--pink)}
+  .what-c.all{grid-template-columns:1fr; background:transparent; border-style:dashed}
+  .minis{display:flex; align-items:center; margin:2px 0 0}
+  .minis img{width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid var(--wine); margin-left:-8px}
+  .minis img:first-child{margin-left:0}
+  .minis i{font-style:normal; font-size:11px; font-weight:700; margin-left:6px; color:#cdb9bf}
+  .what-c.all .minis img{border-color:var(--deep)}
+
+  #step-3 .quick{grid-template-columns:repeat(2,1fr)}
+  @media (min-width:760px){ #step-3 .quick{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:1080px){ #step-3 .quick{grid-template-columns:repeat(4,1fr)} }
+  #step-3 .quick .c .n{font-size:15px}
+  #quick.one-pub .tag{display:none}
+  .sel-bar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .sel-pill{display:flex; align-items:center; gap:7px; border:1px solid var(--pink); background:rgba(238,42,123,.12); color:var(--cream); border-radius:99px; padding:7px 12px; cursor:pointer; font-size:14px}
+  .sel-pill small{font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--pink-soft); font-weight:700}
+  .sel-pill span{color:var(--pink); font-size:13px}
+  .sel-pill:focus-visible{outline:3px solid var(--cream); outline-offset:2px}
+
   /* Tarjetas clicables */
   .c{position:relative}
   .c-hit{position:absolute; inset:0; z-index:1; border:0; background:transparent; cursor:pointer; padding:0; border-radius:inherit}
@@ -491,22 +547,42 @@
 
   <section class="screen" id="talleres" data-name="Todos los talleres" tabindex="-1">
     <div class="in">
-      <div class="head">
-        <div class="kicker">Vista rápida</div>
-        <h2>Todos los <span class="p">talleres</span></h2>
-        <p>Filtra por quién lo va a disfrutar y por lo que os apetece hacer. Pulsa un taller para ver ideas.</p>
+      <ol class="steps" aria-label="Pasos">
+        <li data-step="1"><span>1</span>Para quién</li>
+        <li data-step="2"><span>2</span>Qué hacer</li>
+        <li data-step="3"><span>3</span>Talleres</li>
+      </ol>
+
+      <div class="step" id="step-1">
+        <div class="head">
+          <div class="kicker">Encuentra tu taller</div>
+          <h2>¿Para quién <span class="p">es?</span></h2>
+          <p>Te guiamos en dos pasos hasta los talleres que mejor encajan.</p>
+        </div>
+        <div class="who" id="who"></div>
       </div>
-      <div class="flabel">Para quién</div>
-      <div class="filters" role="group" aria-label="Para quién">
-        <button aria-pressed="true" data-f="all">Todos</button>
-        <button aria-pressed="false" data-f="adultos">Adultos y empresas</button>
-        <button aria-pressed="false" data-f="kids">Kids</button>
-        <button aria-pressed="false" data-f="baby">Baby shower</button>
+
+      <div class="step" id="step-2" hidden>
+        <button class="s-back" data-step-go="1">← Para quién</button>
+        <div class="head">
+          <div class="kicker" id="s2-kick"></div>
+          <h2>¿Qué os apetece <span class="p">hacer?</span></h2>
+        </div>
+        <div class="what" id="what"></div>
       </div>
-      <div class="flabel">Qué hacer</div>
-      <div class="filters act-f" role="group" aria-label="Qué hacer" id="act-f"></div>
-      <div class="cards quick" id="quick"></div>
-      <p class="tl-empty" id="tl-empty" hidden>No hay talleres de este tipo para este público. Prueba con otro filtro.</p>
+
+      <div class="step" id="step-3" hidden>
+        <div class="sel-bar">
+          <button class="sel-pill" data-step-go="1"><small>Para</small><b id="pill-who"></b><span aria-hidden="true">✎</span></button>
+          <button class="sel-pill" data-step-go="2"><small>Hacer</small><b id="pill-what"></b><span aria-hidden="true">✎</span></button>
+        </div>
+        <div class="head">
+          <h2 id="s3-t"></h2>
+          <p>Pulsa un taller para ver en qué consiste e ideas para adaptarlo.</p>
+        </div>
+        <div class="cards quick" id="quick"></div>
+        <p class="tl-empty" id="tl-empty" hidden>No hay talleres de este tipo para este público.</p>
+      </div>
     </div>
   </section>
 
@@ -687,10 +763,7 @@ function filtrar(){
   });
   document.getElementById("tl-empty").hidden = vis > 0;
 }
-document.querySelectorAll(".filters:not(.act-f) button").forEach(b => b.addEventListener("click", () => {
-  b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  pubSel = b.dataset.f; filtrar();
-}));
+
 
 
 /* ================= Asesor ================= */
@@ -1054,14 +1127,61 @@ const ESTILOS_DE = {p005: ESTILOS, p014: ESTILOS.filter(e => e[0] !== "Classic &
 const T = {};
 for (const [k, list] of Object.entries(TALLERES)) list.forEach(([id, n, s]) => T[id] = {n, s, k});
 
-function pintarActF(){
-  const box = document.getElementById("act-f");
-  box.innerHTML = `<button aria-pressed="true" data-a="all">Todo</button>` + CATS.map(([a, n]) => `<button aria-pressed="false" data-a="${a}">${n}</button>`).join("");
-  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    catSel = b.dataset.a; filtrar();
-  }));
+/* ===== Elegidor en 3 pasos ===== */
+const WHO = [
+  ["adultos","Adultos y empresas","Cumpleaños, empresas y despedidas","t004.jpg"],
+  ["kids","Kids","Cumples, comuniones y bautizos","t013.jpg"],
+  ["baby","Baby shower","Para recibir al bebé","t023.jpg"],
+  ["all","Todos","Ver el catálogo completo",null]
+];
+const CAT_DESC = {
+  pintar:"Pinceles, rotuladores y mucho color para crear algo vuestro.",
+  stickers:"Stickers, parches y recortes para darle tu toque a cada pieza.",
+  artesanal:"Cuerdas, cuentas, telas… manualidades hechas a mano."
+};
+const idsDe = w => Object.keys(T).filter(id => w === "all" || T[id].k === w);
+const mini = ids => `<span class="minis">${ids.slice(0,4).map(id => `<img src="${thumb(id)}" alt="">`).join("")}${ids.length > 4 ? `<i>+${ids.length-4}</i>` : ""}</span>`;
+
+function pintarWho(){
+  document.getElementById("who").innerHTML = WHO.map(([w, n, s, img]) => {
+    const ids = idsDe(w);
+    const ph = img ? `<img class="bg" src="${IMG[img]}" alt="">` : `<span class="bg mosaic">${["t005.jpg","t015.jpg","t025.jpg","t007.jpg"].map(x => `<img src="${IMG[x]}" alt="">`).join("")}</span>`;
+    return `<button class="who-c${w === "all" ? " all" : ""}" data-who="${w}">${ph}<span class="ov"><span class="cnt">${ids.length} talleres</span><b>${n}</b><small>${s}</small></span></button>`;
+  }).join("");
 }
+function pintarWhat(){
+  const ids = idsDe(pubSel);
+  document.getElementById("s2-kick").textContent = pubSel === "all" ? "Todos los públicos" : TAG[pubSel];
+  document.getElementById("what").innerHTML = CATS.map(([a, n]) => {
+    const c = ids.filter(id => META[id].act === a);
+    if (!c.length) return "";
+    return `<button class="what-c" data-what="${a}"><img class="ph" src="${thumb(c[0])}" alt=""><span class="tx"><b>${n}</b><small>${CAT_DESC[a]}</small>${mini(c)}<span class="cnt">${c.length} ${c.length > 1 ? "talleres" : "taller"} →</span></span></button>`;
+  }).join("") + `<button class="what-c all" data-what="all"><span class="tx"><b>Ver todos</b><small>Todos los talleres ${pubSel === "all" ? "del catálogo" : "para " + TAG[pubSel].toLowerCase()}</small>${mini(ids)}<span class="cnt">${ids.length} talleres →</span></span></button>`;
+}
+function irPaso(n){
+  [1,2,3].forEach(i => document.getElementById("step-" + i).hidden = i !== n);
+  document.querySelectorAll(".steps li").forEach(li => {
+    const i = +li.dataset.step;
+    li.classList.toggle("on", i === n); li.classList.toggle("done", i < n);
+  });
+  if (n === 2) pintarWhat();
+  if (n === 3) {
+    document.getElementById("pill-who").textContent = pubSel === "all" ? "Todos" : TAG[pubSel];
+    document.getElementById("pill-what").textContent = catSel === "all" ? "Todo" : CAT_N[catSel];
+    document.getElementById("s3-t").innerHTML = catSel === "all" ? 'Todos los <span class="p">talleres</span>' : CAT_N[catSel].replace(/ (\S+)$/, ' <span class="p">$1</span>');
+    document.getElementById("quick").classList.toggle("one-pub", pubSel !== "all");
+    filtrar();
+  }
+  const sc = document.getElementById("talleres"); sc.scrollTop = 0;
+}
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-who]");
+  if (w) { pubSel = w.dataset.who; catSel = "all"; irPaso(2); return; }
+  const a = e.target.closest("[data-what]");
+  if (a) { catSel = a.dataset.what; irPaso(3); return; }
+  const g = e.target.closest("[data-step-go]");
+  if (g) irPaso(+g.dataset.stepGo);
+});
 
 function waTaller(id, est){
   const t = T[id];
@@ -1113,7 +1233,7 @@ new MutationObserver(() => {
   const txt = on ? "✓ En tu carrito" : "+ Añadir al carrito";
   if (b.textContent !== txt) b.textContent = txt;
 }).observe(document.getElementById("det"), {subtree:true, attributes:true, attributeFilter:["aria-pressed"]});
-pintarActF();
+pintarWho(); irPaso(1);
 
 /* Chips de categoría en cada evento */
 document.querySelectorAll("[data-chips]").forEach(box => {
