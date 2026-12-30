@@ -200,6 +200,58 @@
   form.prop input[type=date]::-webkit-date-and-time-value{text-align:left}
   form.prop label{min-width:0}
 
+  /* Categorías de talleres */
+  .cats{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:760px){ .cats{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:1080px){ .cats{grid-template-columns:repeat(4,1fr)} }
+  .cat{all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-columns:96px 1fr; align-items:center; gap:14px; background:var(--wine); border:1px solid var(--line); border-radius:16px; overflow:hidden; padding-right:14px; transition:transform .15s, border-color .15s}
+  .cat:hover{transform:translateY(-2px); border-color:var(--pink)}
+  .cat:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
+  .cat img{width:96px; height:96px; object-fit:cover; display:block}
+  .cat .ct{font-family:var(--display); text-transform:uppercase; font-size:21px; line-height:1.08}
+  .cat .cs{font-size:13px; color:#cdb9bf; margin-top:3px}
+  .cat .cn{font-size:12px; font-weight:700; color:var(--pink); margin-top:6px; letter-spacing:.04em}
+  .cat.all{background:transparent; border-style:dashed}
+  .cat.all .ic{width:96px; height:96px; display:grid; place-items:center; font-family:var(--display); font-size:34px; color:var(--pink)}
+  @media (min-width:1080px){
+    .cat{grid-template-columns:1fr; padding:0 0 16px}
+    .cat img, .cat.all .ic{width:100%; height:auto; aspect-ratio:4/3}
+    .cat > div{padding:0 16px}
+  }
+  .tl-bar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+  .tl-back{border:1px solid var(--line); background:transparent; border-radius:99px; padding:8px 14px; font-weight:700; font-size:14px; cursor:pointer; color:var(--cream)}
+  .tl-back:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
+  .tl-title{font-size:clamp(26px,6vw,40px)}
+  .tl-empty{color:#cdb9bf}
+
+  /* Tarjetas clicables */
+  .c{position:relative}
+  .c-hit{position:absolute; inset:0; z-index:1; border:0; background:transparent; cursor:pointer; padding:0; border-radius:inherit}
+  .c-hit:focus-visible{outline:3px solid var(--pink); outline-offset:-3px}
+  .c .add{z-index:2}
+  .c:hover{border-color:var(--pink)}
+  .c .more{font-size:12px; font-weight:700; color:var(--pink); margin-top:6px}
+
+  /* Ficha del taller */
+  .pop-det{width:min(860px,94vw)}
+  .det{display:grid; gap:18px}
+  @media (min-width:760px){ .det{grid-template-columns:300px 1fr; gap:26px; align-items:start} .det .d-img{position:sticky; top:0} }
+  .det .d-img img{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:14px; display:block}
+  @media (min-width:760px){ .det .d-img img{aspect-ratio:1} }
+  .det .d-tag{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--pink); margin-bottom:6px}
+  .det h2{font-size:clamp(28px,6vw,40px); padding-right:48px}
+  .det .d-s{color:var(--pink-soft); font-weight:700; margin:6px 0 0}
+  .det h3{font-size:18px; color:var(--pink); margin:20px 0 8px}
+  .det p{margin:0; color:#e4d6da; line-height:1.55}
+  .det ul{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+  .det li{background:var(--wine); border:1px solid var(--line); border-radius:12px; padding:10px 12px 10px 38px; position:relative; line-height:1.4}
+  .det li::before{content:"✦"; position:absolute; left:14px; top:10px; color:var(--pink)}
+  .det .d-adapt{background:rgba(238,42,123,.1); border:1px solid rgba(238,42,123,.35); border-radius:12px; padding:12px 14px}
+  .det .d-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .det .d-add{border:1.5px solid var(--pink); background:transparent; color:var(--cream); border-radius:99px; padding:13px 20px; font-weight:700; font-size:15px; cursor:pointer}
+  .det .d-add[aria-pressed="true"]{background:var(--pink); color:#fff}
+  .det .d-add:focus-visible{outline:3px solid var(--cream); outline-offset:2px}
+
   /* Botón flotante de ayuda */
   .help{position:fixed; right:14px; bottom:calc(5px + env(safe-area-inset-bottom)); z-index:20; display:flex; align-items:center; gap:10px; border:0; background:none; padding:0; cursor:pointer}
   .help-ic{width:42px; height:42px; border-radius:50%; background:var(--pink); display:grid; place-items:center; box-shadow:0 10px 24px -8px rgba(0,0,0,.55), 0 0 0 4px rgba(238,42,123,.18)}
@@ -415,11 +467,20 @@
     </div>
   </section>
 
-  <section class="screen" id="talleres" data-name="Todos los talleres" tabindex="-1">
+  <section class="screen" id="talleres" data-name="Talleres" tabindex="-1">
     <div class="in">
-      <div class="head">
-        <div class="kicker">Vista rápida</div>
-        <h2>Todos los <span class="p">talleres</span></h2>
+      <div id="cats-view">
+        <div class="head">
+          <div class="kicker">Talleres</div>
+          <h2>¿Qué te apetece <span class="p">crear?</span></h2>
+          <p>Elige el tipo de taller que más te guste y te enseñamos todas las opciones.</p>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+      <div id="list-view" hidden>
+      <div class="tl-bar">
+        <button class="tl-back" id="tl-back">← Categorías</button>
+        <h2 class="tl-title" id="tl-title"></h2>
       </div>
       <div class="filters" role="group" aria-label="Filtrar talleres">
         <button aria-pressed="true" data-f="all">Todos</button>
@@ -428,6 +489,8 @@
         <button aria-pressed="false" data-f="baby">Baby shower</button>
       </div>
       <div class="cards quick" id="quick"></div>
+      <p class="tl-empty" id="tl-empty" hidden>No hay talleres de este tipo para este público. Prueba con otro filtro.</p>
+      </div>
     </div>
   </section>
 
@@ -496,6 +559,13 @@
   </div>
 </dialog>
 
+
+<dialog class="pop pop-det" id="pop-taller" aria-labelledby="det-t">
+  <div class="pop-in">
+    <button class="pop-x" data-close aria-label="Cerrar">×</button>
+    <div class="det" id="det"></div>
+  </div>
+</dialog>
 
 <dialog class="pop pop-asesor" id="pop-asesor" aria-labelledby="pop-asesor-t">
   <div class="pop-in">
@@ -568,25 +638,39 @@ const TALLERES = {
 const TAG = {adultos:"Adultos y empresas", kids:"Kids", baby:"Baby shower"};
 const thumb = id => IMG["t" + id.slice(1) + ".jpg"];
 
-/* Tarjetas */
+/* Tarjetas (se pintan cuando META ya existe) */
+function pintarTarjetas(){
 let quick = "";
 for (const [k, list] of Object.entries(TALLERES)) {
   document.querySelector(`[data-list="${k}"]`).innerHTML = list.map(([id, n, s], i) => `
     <article class="c">
+      <button class="c-hit" data-ver="${id}" aria-label="Ver ideas de ${n}"></button>
       <div class="ph"><img src="${thumb(id)}" alt="${n}"><span class="num">${i+1}</span><button class="add" data-add="${id}" aria-pressed="false" aria-label="Añadir ${n} al carrito"><span class="add-i" aria-hidden="true"></span></button></div>
-      <div class="meta"><div class="n">${n}</div><div class="s">${s}</div></div>
+      <div class="meta"><div class="n">${n}</div><div class="s">${s}</div><div class="more">Ver ideas →</div></div>
     </article>`).join("");
   quick += list.map(([id, n, s]) => `
-    <article class="c" data-cat="${k}">
+    <article class="c" data-cat="${k}" data-act="${META[id].act}">
+      <button class="c-hit" data-ver="${id}" aria-label="Ver ideas de ${n}"></button>
       <div class="ph"><img src="${thumb(id)}" alt="${n}" loading="lazy"><button class="add" data-add="${id}" aria-pressed="false" aria-label="Añadir ${n} al carrito"><span class="add-i" aria-hidden="true"></span></button></div>
-      <div class="meta"><div class="tag">${TAG[k]}</div><div class="n">${n}</div></div>
+      <div class="meta"><div class="tag">${TAG[k]}</div><div class="n">${n}</div><div class="more">Ver ideas →</div></div>
     </article>`).join("");
 }
 document.getElementById("quick").innerHTML = quick;
+}
 
+/* Filtro de público dentro de una categoría */
+let catSel = "all", pubSel = "all";
+function filtrar(){
+  let vis = 0;
+  document.querySelectorAll("#quick .c").forEach(q => {
+    const ok = (catSel === "all" || q.dataset.act === catSel) && (pubSel === "all" || q.dataset.cat === pubSel);
+    q.hidden = !ok; if (ok) vis++;
+  });
+  document.getElementById("tl-empty").hidden = vis > 0;
+}
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelectorAll("#quick .c").forEach(q => q.hidden = b.dataset.f !== "all" && q.dataset.cat !== b.dataset.f);
+  pubSel = b.dataset.f; filtrar();
 }));
 
 
@@ -620,6 +704,8 @@ const META = {
   p026:{act:"pintar", tags:["recuerdo","original"], grande:false},
   p027:{act:"stickers", tags:["recuerdo","divertido"], grande:true}
 };
+
+pintarTarjetas();
 
 const EVENTOS = [
   ["adulto","Cumpleaños","Para adultos","adultos"],
@@ -854,7 +940,153 @@ document.getElementById("wa-contact").href = waLink("Hola Minsignia, me gustarí
 new MutationObserver(syncAdds).observe(document.getElementById("quiz"), {childList:true});
 syncAdds();
 
-/* Botón de ayuda: la etiqueta se recoge a los 6 s */
+
+/* ================= Categorías y ficha de cada taller ================= */
+const CATS = [
+  ["pintar","Pintar y decorar","Lienzos, tazas, balones, madera…","t004.jpg"],
+  ["stickers","Personalizar y customizar","Stickers, parches, portadas…","t005.jpg"],
+  ["artesanal","Crear con las manos","Macramé, cuentas, peluches…","t019.jpg"]
+];
+const CAT_N = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
+
+/* Explicación, ideas y cómo adaptarlo (borrador para revisar) */
+const DET = {
+  p004:{d:"Cada persona tiene su caballete, su lienzo y su paleta de colores. Podéis pintar libremente o partir de una plantilla, y probar otras técnicas. Al terminar, cada uno se lleva su cuadro.",
+    i:["Un lienzo con la fecha y el lugar de la celebración","Mini lienzos que, juntos, forman un mural del grupo","Flores, corazones o arte abstracto en los colores del evento","La silueta de vuestra ciudad o de un lugar especial"],
+    a:"Elegid la temática de las plantillas y la paleta de colores para que encaje con vuestra celebración."},
+  p005:{d:"Una barra con accesorios lisos para elegir (tote bags, gorras, neceseres, bandejas…) y una gran selección de stickers, parches y letras para customizarlos. Cada persona crea una pieza única y se la lleva.",
+    i:["Tote bags con el nombre de cada invitada en una despedida","Gorras con las iniciales del equipo en un evento de empresa","Neceseres con parches viajeros para un cumpleaños","Bandejas con la fecha y un mensaje especial"],
+    a:"Contadnos vuestra temática o vuestros colores y preparamos la selección de parches y stickers."},
+  p006:{d:"Pinta y decora tu propio vaso, copa, taza o termo con rotuladores y pinturas especiales. Un recuerdo bonito y útil que se usa en el día a día.",
+    i:["Copas con el nombre de cada invitada para brindar en la despedida","Tazas con flores o corazones en los colores del evento","Vasos con una frase o la fecha para recordar el día","Termos con iniciales como detalle de empresa"],
+    a:"Elegid el tipo de recipiente y los motivos: flores, corazones, letras… lo que se os ocurra."},
+  p007:{d:"Un taller artesanal para tejer tu propio bolso con cuerdas y nudos de macramé. Escoge el modelo y el color que más te guste y te guiamos paso a paso.",
+    i:["Bolsos en el color de la boda para las amigas de la novia","Un tono distinto para cada invitada","Versión mini para llevar el móvil","Añadir cuentas o un charm con tu inicial"],
+    a:"Elegid los colores de cuerda y el modelo según el estilo de vuestra celebración."},
+  p008:{d:"Cada persona diseña la carátula de su propia película con fotos, recortes, stickers y rotuladores. Un plan divertido para contar vuestras historias como si fueran de cine.",
+    i:["La «película» de la novia con fotos de su vida","Carátulas con fotos del grupo y un título inventado","La peli favorita del cumpleañero, en versión vuestra","Entradas de cine con la fecha del evento"],
+    a:"Con vuestras propias fotos queda todavía más especial. Elegid el género: comedia, romántica, acción…"},
+  p009:{d:"Transforma una botella en un portavelas o un florero decorado con cintas, cuerdas, etiquetas, flores y fotos. Una pieza única para casa.",
+    i:["Floreros con flores frescas como centros de mesa","Portavelas con fotos antiguas de la familia","Botellas con etiqueta y fecha como recuerdo de la despedida","Un set de tres en los colores del evento"],
+    a:"Elegid portavelas o florero y el estilo de la decoración: romántico, rústico, colorido…"},
+  p010:{d:"Diseña tu propia portada de disco y personaliza un vinilo con rotuladores, pinturas y stickers. Perfecto para los amantes de la música.",
+    i:["Vuestra canción favorita convertida en portada","El nombre del grupo como si fuerais una banda","La «playlist» del cumpleaños en la portada","Un vinilo firmado por todos como recuerdo"],
+    a:"Elegid la música o la época que os inspire: años 80, pop, rock, flamenco…"},
+  p011:{d:"Prepara y personaliza tu separador de libros con cartulinas, borlas, stickers y rotuladores. Un plan tranquilo, ideal para clubes de lectura o tardes entre amigas.",
+    i:["Separadores con la cita favorita de cada persona","Con tu nombre y una borla del color del evento","Inspirados en tu libro o saga favorita","Un detalle para regalar a los invitados"],
+    a:"Elegid las frases, los colores y los motivos de los stickers."},
+  p013:{d:"Cada peque decora su pelota de fútbol con rotuladores especiales. Un taller muy divertido que termina… ¡jugando con su propio balón!",
+    i:["El escudo y los colores de su equipo favorito","Su nombre y el número de su camiseta","Estrellas, rayos y dibujos libres","Un balón firmado por todos los amigos del cumple"],
+    a:"Elegid la temática: fútbol, los colores del cumple o su personaje favorito."},
+  p014:{d:"Los peques eligen su accesorio (tote bag, gorra, cepillo, espejito…) y lo customizan con stickers y parches. Se llevan algo útil hecho por ellos.",
+    i:["Tote bags con arcoíris y caritas sonrientes","Gorras con su inicial","Cepillos y espejos con brillos","Bolsitas para llevarse los regalos del cumple"],
+    a:"Elegimos los stickers y parches según la temática del cumple."},
+  p015:{d:"Cada peque diseña su capa de superhéroe con letras, rayos, estrellas y parches. Al terminar, ¡se convierten en los héroes de la fiesta!",
+    i:["Su inicial en grande, como un superhéroe de verdad","Capas en el color favorito de cada uno","Inventar su propio superpoder y su símbolo","Una foto de grupo con todas las capas al final"],
+    a:"Elegid los colores de las capas y la temática: héroes, heroínas, espacio…"},
+  p016:{d:"Diseña y pinta tu propia cometa, con cintas de colores para la cola. Un taller creativo que luego se puede llevar al parque.",
+    i:["Cometas con forma de arcoíris o de flor","Cada una con el nombre del peque","Animales o personajes pintados","Volarlas juntos al aire libre después del taller"],
+    a:"Elegid colores y motivos según la temática de la fiesta."},
+  p017:{d:"Los peques diseñan la ropa y los complementos de sus muñecas con telas, lazos, stickers y accesorios. Un taller de moda en miniatura.",
+    i:["Un desfile de moda al final del taller","Looks a juego con la ropa de la cumpleañera","Vestidos de fiesta, de playa o de princesa","Complementos: bolsos, lazos y coronas"],
+    a:"Elegid el estilo: fiesta, princesas, deporte o colores pastel."},
+  p019:{d:"Con cuentas de colores, letras y charms, cada peque crea sus llaveros y pulseras. Ideal para trabajar la creatividad y la paciencia.",
+    i:["Pulseras de la amistad para intercambiar","Llaveros con su nombre","Pulseras a juego para hermanos o primos","Charms con la temática del cumple"],
+    a:"Elegid la gama de colores y los charms."},
+  p018:{d:"Cada peque elige su muñeco y le da color con pinturas. Se lo lleva a casa como recuerdo hecho por él o por ella.",
+    i:["Pintarlo con los colores de su animal favorito","Muñecos a juego para hermanos","Su nombre pintado en la base","Decorarlo con brillos y estrellas"],
+    a:"Elegid el muñeco y los colores de la paleta."},
+  p020:{d:"Decora y pinta una casita o un coche de madera. Un taller tranquilo para pintar con calma y llevarse un juguete hecho por ellos.",
+    i:["Un pueblo entero con las casitas de todos","La casa de sus sueños en colores pastel","Coches de carreras con su número","Su nombre y la fecha del cumple"],
+    a:"Elegid casita o coche y los colores."},
+  p021:{d:"Cada peque crea y personaliza su propio peluche: le pone nombre, lo viste y lo decora con parches y complementos.",
+    i:["Darle nombre y su propia «partida de nacimiento»","Vestirlo con una camiseta personalizada","Un peluche a juego con la temática del cumple","Elegir su lazo y sus complementos"],
+    a:"Elegid la ropa, los colores y los complementos."},
+  p023:{d:"Los invitados del baby shower diseñan los bodies que llevará el bebé con pinturas textiles, sellos y stickers. Un regalo único hecho con cariño.",
+    i:["Un body con un mensaje de cada invitado","Huellas, corazones o flores en tonos suaves","El nombre del bebé y su fecha prevista","Un body para cada mes del primer año"],
+    a:"Elegid colores y motivos que encajen con la decoración del baby shower."},
+  p024:{d:"Diseña baberos para el bebé con pinturas textiles, sellos y aplicaciones. Bonitos, prácticos y llenos de cariño.",
+    i:["Baberos con el nombre del bebé","Frutas, animalitos o flores","Uno distinto para cada día de la semana","Frases divertidas de los futuros tíos y abuelos"],
+    a:"Elegid los colores y los motivos."},
+  p025:{d:"Diseña una cadena de chupete única con cuentas de madera, letras y bolitas de colores. Una manualidad bonita y práctica para el día a día del bebé.",
+    i:["Con el nombre del bebé en letras","En los colores de la habitación del bebé","Una por invitado, para que la familia elija","Cuentas de madera natural para un estilo neutro"],
+    a:"Elegid los colores de las cuentas y las letras."},
+  p026:{d:"Personaliza juguetes de madera para el bebé, como bloques y cubos, con pinturas, letras y stickers.",
+    i:["Bloques con las letras del nombre del bebé","Cubos con animales y colores","Mensajes de los invitados en cada pieza","Tonos pastel a juego con la habitación"],
+    a:"Elegid colores y motivos."},
+  p027:{d:"Customiza los futuros peluches del bebé con lazos, ropita, parches y complementos. Cada invitado deja su toque en los primeros peluches del bebé.",
+    i:["Ositos con el nombre del bebé","Un peluche decorado por cada invitado","Lazos y ropita a juego con la decoración","Una caja de recuerdos con todos los peluches"],
+    a:"Elegid colores, ropa y complementos."}
+};
+
+/* Datos de cada taller: nombre, frase, público */
+const T = {};
+for (const [k, list] of Object.entries(TALLERES)) list.forEach(([id, n, s]) => T[id] = {n, s, k});
+
+function pintarCats(){
+  const cnt = a => Object.keys(T).filter(id => META[id].act === a).length;
+  document.getElementById("cats").innerHTML = CATS.map(([a, n, s, img]) => `
+    <button class="cat" data-cat-go="${a}"><img src="${IMG[img]}" alt=""><div><div class="ct">${n}</div><div class="cs">${s}</div><div class="cn">${cnt(a)} talleres →</div></div></button>`).join("") +
+    `<button class="cat all" data-cat-go="all"><span class="ic" aria-hidden="true">✦</span><div><div class="ct">Ver todos</div><div class="cs">Todos los talleres juntos</div><div class="cn">${Object.keys(T).length} talleres →</div></div></button>`;
+}
+function abrirCat(a){
+  catSel = a; pubSel = "all";
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all"));
+  document.getElementById("tl-title").innerHTML = a === "all" ? 'Todos los <span class="p">talleres</span>' : CAT_N[a];
+  document.getElementById("cats-view").hidden = true;
+  document.getElementById("list-view").hidden = false;
+  filtrar();
+  document.getElementById("talleres").scrollTop = 0;
+  document.getElementById("tl-back").focus({preventScroll:true});
+}
+function verCats(){
+  document.getElementById("list-view").hidden = true;
+  document.getElementById("cats-view").hidden = false;
+  document.getElementById("talleres").scrollTop = 0;
+}
+
+function verTaller(id){
+  const t = T[id], d = DET[id], dlg = document.getElementById("pop-taller");
+  const on = SEL.includes(id);
+  document.getElementById("det").innerHTML = `
+    <div class="d-img"><img src="${thumb(id)}" alt="${t.n}"></div>
+    <div>
+      <div class="d-tag">${TAG[t.k]} · ${CAT_N[META[id].act]}</div>
+      <h2 id="det-t">${t.n}</h2>
+      <p class="d-s">${t.s}</p>
+      <h3>En qué consiste</h3>
+      <p>${d.d}</p>
+      <h3>Ideas para inspirarte</h3>
+      <ul>${d.i.map(x => `<li>${x}</li>`).join("")}</ul>
+      <h3>Hazlo a tu gusto</h3>
+      <p class="d-adapt">${d.a}</p>
+      <div class="d-btns">
+        <button class="d-add" data-add="${id}" aria-pressed="${on}">${on ? "✓ En tu carrito" : "+ Añadir al carrito"}</button>
+        <a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hola Minsignia, me interesa el taller "${t.n}" (${TAG[t.k]}). ¿Me podéis dar más información?`)}">${document.querySelector("#wa-contact svg").outerHTML}Preguntar por WhatsApp</a>
+      </div>
+    </div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector(".pop-in").scrollTop = 0;
+}
+
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-ver]");
+  if (v) { verTaller(v.dataset.ver); return; }
+  const c = e.target.closest("[data-cat-go]");
+  if (c) { abrirCat(c.dataset.catGo); return; }
+  if (e.target.closest("#tl-back")) verCats();
+});
+
+/* el botón del carrito en la ficha cambia de texto */
+new MutationObserver(() => {
+  const b = document.querySelector("#det .d-add"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") === "true";
+  const txt = on ? "✓ En tu carrito" : "+ Añadir al carrito";
+  if (b.textContent !== txt) b.textContent = txt;
+}).observe(document.getElementById("det"), {subtree:true, attributes:true, attributeFilter:["aria-pressed"]});
+pintarCats();
+
+/* Botón de ayuda
 setTimeout(() => document.querySelector(".help").classList.add("min"), 3000);
 
 /* Navegación por pantallas */
